@@ -2,6 +2,8 @@
 
 Use this reference for MPC-specific candidates after fixing the objective and security contract. Apply the techniques justified by the backend and workload; these are not interchangeable implementations of the same protocol.
 
+For worked cost comparisons and the code that implements them, consult the [MPC implementation examples](mpc-implementation-examples.md).
+
 ## Optimize the computation and its representation
 
 Use backend costs rather than ordinary instruction count. For an appropriate garbling construction, non-XOR gates can dominate; for interactive sharing, multiplicative depth and conversion rounds can matter alongside multiplication count. Consider public-constant propagation, dead-output elimination, common subexpressions and size/depth tradeoffs while preserving the specified outputs and observable execution.

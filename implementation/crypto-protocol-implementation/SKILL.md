@@ -27,6 +27,7 @@ Adjudicate concrete discrepancies, make authorized repairs, and rerun affected c
 - [Specification and distributions](references/specification-and-distributions.md): reproductions, variants, samplers, correlations and setup.
 - [State and validation](references/state-and-validation.md): peer messages, secret lifetimes, arithmetic preconditions and tests.
 - [Optimization strategy and execution](references/optimization-strategy-and-execution.md): bottlenecks and tradeoffs, with selective MPC and ZK routes.
+- For MPC optimization, see the [worked examples](references/mpc-implementation-examples.md) on round scheduling, shared arithmetic and Boolean circuits, OT extension, preprocessing and oblivious access.
 - [Security preservation and proof reuse](references/security-preservation.md): changed components, parameters or schedules and affected proof obligations.
 - [Verification scope and trust](references/verification-scope-and-trust.md): formal evidence, verified code and verification-tool selection.
 
