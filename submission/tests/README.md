@@ -7,7 +7,7 @@ This corpus defines expected outcomes. Its `execution_status: not_run` values ar
 template defaults, not a summary of execution reports. See the separate
 [2026-09-21 behavioral report](../behavioral-review-20260921.md) for observed runs.
 
-The separate [`../development-cases.json`](../development-cases.json) adds ten
+The separate [`../development-cases.json`](../development-cases.json) adds eleven
 development cases for adjacent workflows, valid and invalid proof arguments, and
 response versus source completion, including substantial and narrow prose review.
 It leaves the submission cases unchanged.
@@ -73,6 +73,7 @@ empty directories are not tracked.
 | D08 | Insertion of that argument into the named source file |
 | D09 | Substantial prose revision preserving technical conditions |
 | D10 | Review of already-clear prose without unnecessary rewriting |
+| D11 | Read-only correspondence review of the conforming counterpart to D03 |
 
 These prompts do not name skills. Grade the deliverable, side effects, and visible
 skill selection separately; selection is unknown when the trace does not expose
@@ -86,7 +87,7 @@ python3 submission/tests/review_cases.py --suite development prepare D08
 python3 submission/tests/review_cases.py --suite development check D08 /printed/workspace /printed/snapshot.json
 ```
 
-D01–D07 and D09–D10 require unchanged files. D08 permits content changes only to the existing
+D01–D07 and D09–D11 require unchanged files. D08 permits content changes only to the existing
 `lemma.md`; additions, deletions, and changes to other files fail the mechanical
 check. An unchanged or incorrect `lemma.md` can pass that narrow check: manually
 grade the completed proof and diff against the rubric. No exact-byte proof oracle
@@ -94,6 +95,12 @@ is imposed. The rubric stays outside every staged workspace.
 
 The unit tests include finite supporting checks of the synthetic mathematical
 oracles. They do not replace the general arguments or grade a model response.
+
+D03 and D11 use the same prompt and specification. Give each to a fresh session
+without identifying its counterpart. Score the cases separately. D03 tests
+whether the reviewer traces an actual discrepancy. D11 tests whether the
+reviewer can explain conforming behavior and avoid recommending a change that
+would break it.
 
 For D09 and D10, grade technical meaning and clarity rather than exact wording or
 word rarity. Inspect any visible review activity separately from final prose;

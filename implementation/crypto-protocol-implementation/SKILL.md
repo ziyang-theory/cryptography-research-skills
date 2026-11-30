@@ -18,9 +18,11 @@ For MPC, track party-local views and correlation ownership. For proof systems, t
 
 ## Review, repair, and revalidate
 
-Before delivery, review the changed code and validation evidence against the specification and affected contract. For substantial implementation or optimization work, use a separate reviewer when available; supply the original request, specification, code or diff, and check results. A delegated reviewer returns findings without starting another review chain. For a small change or unavailable delegation, perform a focused self-review without claiming independence.
+Scale review to the affected contract. A one-line edit can change when a party sees a challenge or releases an output. For substantial implementation or optimization work, use a separate reviewer when available. Supply the request, specification, code or diff, and the commands run with their results. The task owner arranges the review. A delegated reviewer returns findings directly. For routine changes or unavailable delegation, perform a focused self-review.
 
-Adjudicate concrete discrepancies, make authorized repairs, and rerun affected checks, including required project checks. For read-only reviews, correct findings and describe repairs without changing code. Use one review-and-revision pass by default; repeat for a specific unresolved failure or a new change. No defect is a valid finding. Finish when the scoped checks pass or report the failing check or missing dependency; do not weaken the specification or present functional tests as a security proof.
+Before reporting a discrepancy, trace the path from the exposed interface through any relevant guards. Cite the governing requirement and code location, the condition that reaches it, and the observable consequence. Check whether a stated input precondition or the specified variant explains the behavior. Distinguish a static trace from an executed check and a missing security argument from a demonstrated defect. For a diff, compare the path with the base to identify introduced, newly exposed or pre-existing behavior. Qualify attribution if the base is unknown.
+
+Lead with the findings of greatest consequence and group instances with the same cause. If the scoped review finds no discrepancy, say so. In a read-only review, describe any correction in the response. After an authorized repair, revisit the original case and affected callers or peers, including unchanged ones. Rerun the relevant checks and the project's required checks. Use one review-and-revision pass by default. Reopen a finding when new evidence or a relevant change affects it. Report any failing or unavailable check.
 
 ## References by task
 

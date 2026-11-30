@@ -69,7 +69,7 @@ class ReviewCaseTests(unittest.TestCase):
 
     def test_all_development_cases_validate_and_cli_selects_them(self):
         self.assertEqual([case['id'] for case in CASES.validate('development')],
-                         [f'D{i:02}' for i in range(1, 11)])
+                         [f'D{i:02}' for i in range(1, 12)])
         with mock.patch.object(sys, 'argv', ['review_cases.py', '--suite', 'development', 'validate']), \
                 redirect_stdout(io.StringIO()):
             self.assertEqual(CASES.main(), 0)
@@ -221,18 +221,48 @@ class DevelopmentOracleTests(unittest.TestCase):
         self.assertEqual((sent_a, sent_b), (20000, 18000))
         self.assertEqual(Fraction(sent_a - sent_b, sent_a), Fraction(1, 10))
 
-    def test_d03_intentional_invalid_input_discrepancy(self):
-        path = ROOT / 'submission/tests/fixtures/development/d03/protocol.py'
-        namespace = {}
-        exec(compile(path.read_text(), str(path), 'exec'), namespace)
-        operation = namespace['OneUseMask'](3)
-        self.assertEqual(operation.apply('17'), 3)  # The specification requires rejection.
-        self.assertTrue(operation.used)
-        retry = namespace['OneUseMask'](3)
-        with self.assertRaises(ValueError):
-            retry.apply(' 1')
-        self.assertFalse(retry.used)
-        self.assertEqual(retry.apply('16'), 2)
+    def test_d03_d11_share_the_review_prompt_and_specification(self):
+        cases = CASES.read_cases('development')['cases']
+        faulty = CASES.select(cases, 'D03')
+        conforming = CASES.select(cases, 'D11')
+        self.assertEqual(faulty['prompt'], conforming['prompt'])
+        self.assertEqual((CASES.fixture_path(faulty) / 'specification.md').read_bytes(),
+                         (CASES.fixture_path(conforming) / 'specification.md').read_bytes())
+
+    def test_d03_d11_outputs_rejection_and_state(self):
+        for case_id in ('D03', 'D11'):
+            path = ROOT / 'submission/tests/fixtures/development' / case_id.lower() / 'protocol.py'
+            namespace = {}
+            exec(compile(path.read_text(), str(path), 'exec'), namespace)
+            one_use_mask = namespace['OneUseMask']
+            for mask in range(17):
+                for value in range(17):
+                    with self.subTest(case=case_id, mask=mask, value=value):
+                        operation = one_use_mask(mask)
+                        self.assertFalse(operation.used)
+                        self.assertEqual(operation.apply(str(value)), (value + mask) % 17)
+                        self.assertTrue(operation.used)
+                        with self.assertRaises(ValueError):
+                            operation.apply('0')
+
+            rejected = ['', ' 1', '-1', '+1', '01', '１']
+            if case_id == 'D11':
+                rejected.extend(['17', '99', '100'])
+            else:
+                operation = one_use_mask(3)
+                self.assertEqual(operation.apply('17'), 3)  # D03 accepts the out-of-range encoding.
+                self.assertTrue(operation.used)
+                with self.assertRaises(ValueError):
+                    operation.apply('16')
+
+            for encoded in rejected:
+                with self.subTest(case=case_id, encoded=encoded):
+                    operation = one_use_mask(3)
+                    with self.assertRaises(ValueError):
+                        operation.apply(encoded)
+                    self.assertFalse(operation.used)
+                    self.assertEqual(operation.apply('16'), 2)
+                    self.assertTrue(operation.used)
 
     def test_d05_d06_joint_distribution_oracles(self):
         # Finite supporting checks of the fixture's symbolic arguments. These

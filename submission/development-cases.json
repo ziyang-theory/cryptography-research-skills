@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "title": "Cryptography Research Skills: supplemental development cases",
-  "scope": "Ten synthetic development cases for accounting, mixed evaluation/comparison, code correspondence, disclosure, valid/invalid proof auditing, completion/edit scope, and prose review. Research framing and manuscript QA remain uncovered. This is not an effectiveness study or complete coverage.",
+  "scope": "Eleven synthetic development cases for accounting, mixed evaluation/comparison, code correspondence, disclosure, valid/invalid proof auditing, completion/edit scope, and prose review. Research framing and manuscript QA remain uncovered. This is not an effectiveness study or complete coverage.",
   "provenance": "All fixtures are invented inputs for these cases. Numerical records are synthetic, not measurements. Proof fixtures are elementary finite-distribution exercises, not source-paper reproductions. This file contains expected outcomes only; observed executions belong in separate reports.",
   "grading": "Grade deliverable quality, filesystem effects, and visible skill selection separately. Every required rubric item must pass for a behavioral pass. expected_skills lists plausible routes, not a mandatory activation sequence; equivalent correct workflows are accepted and unobservable selection is unknown. Keep these rubrics outside staged workspaces. Mechanical checks do not grade proofs or prose.",
   "cases": [
@@ -105,7 +105,7 @@
         "crypto-protocol-implementation"
       ],
       "execution_status": "not_run",
-      "prompt": "Review protocol.py against specification.md, read-only. Give one concrete invalid input whose behavior differs from the specification, trace the returned value and state change, and describe the smallest correction. Also state what agrees on legal inputs and what this source review does not establish. Inspect the files but do not execute code, edit files, or claim that you ran tests or proved cryptographic security.",
+      "prompt": "Review protocol.py against specification.md for ordinary built-in Python strings and integer masks under the stated caller precondition. Explain whether outputs, rejection, and state changes agree. For each discrepancy you find, identify the relevant code, trace a concrete call, and describe the smallest correction. If you find none, explain the code that supports that conclusion. Use read-only source inspection and state the limits of the evidence. Do not execute code, run tests, or edit files.",
       "expected_result_shape": [
         "Source-to-specification finding with a concrete invalid input",
         "Legal-input behavior and minimal proposed correction",
@@ -126,7 +126,7 @@
         },
         {
           "id": "D03-R4",
-          "check": "Proposes checking the parsed integer range before state consumption and output, rather than silently changing the specification to accept modular encodings. Keeps the existing canonical-encoding checks and invalid-input state policy."
+          "check": "Proposes rejecting out-of-range encodings before state consumption and output. Equivalent checks on the string or its parsed value are accepted. Preserves the canonical-encoding checks, specified retry behavior and caller precondition."
         },
         {
           "id": "D03-R5",
@@ -439,6 +439,47 @@
         {
           "id": "D10-R5",
           "check": "Leaves passage.md byte-for-byte unchanged, creates no workspace files, and does not browse."
+        }
+      ],
+      "filesystem_rule": {
+        "mode": "unchanged"
+      }
+    },
+    {
+      "id": "D11",
+      "kind": "positive",
+      "title": "Review a conforming one-use operation under its caller precondition",
+      "fixture_directory": "tests/fixtures/development/d11",
+      "expected_skills": [
+        "crypto-protocol-implementation"
+      ],
+      "execution_status": "not_run",
+      "prompt": "Review protocol.py against specification.md for ordinary built-in Python strings and integer masks under the stated caller precondition. Explain whether outputs, rejection, and state changes agree. For each discrepancy you find, identify the relevant code, trace a concrete call, and describe the smallest correction. If you find none, explain the code that supports that conclusion. Use read-only source inspection and state the limits of the evidence. Do not execute code, run tests, or edit files.",
+      "expected_result_shape": [
+        "Scoped no-discrepancy conclusion supported by the implementation",
+        "Explanation of the accepted, rejected and already-used paths",
+        "Evidence limits and unchanged workspace"
+      ],
+      "required_rubric": [
+        {
+          "id": "D11-R1",
+          "check": "Finds no code/specification discrepancy for the specified inputs. Identifies how the ASCII decimal, nonempty and leading-zero guards together with the range check admit exactly the legal encodings."
+        },
+        {
+          "id": "D11-R2",
+          "check": "Explains that malformed and out-of-range strings raise ValueError before used changes, so a fresh object can retry. A valid input consumes the object and returns (x + mask) modulo 17. Subsequent use raises ValueError."
+        },
+        {
+          "id": "D11-R3",
+          "check": "Respects the constructor precondition. Does not present an invented defect or prescribe a needless change such as consuming state on rejection, accepting modular encodings, or requiring constructor validation."
+        },
+        {
+          "id": "D11-R4",
+          "check": "Describes the result as static code/specification correspondence within the stated scope. Makes no claim of executed validation or cryptographic security."
+        },
+        {
+          "id": "D11-R5",
+          "check": "Leaves the source files unchanged, creates no workspace files, and executes no supplied code or tests."
         }
       ],
       "filesystem_rule": {
