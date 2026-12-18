@@ -1,0 +1,16 @@
+Generation mode: built-in image_gen edit (2026-11-02).
+Source: docs/images/social-preview.png.
+Delivery: social-preview-v2.png, resized proportionally to 1280 x 640 with macOS sips.
+
+Use case: precise-object-edit
+Asset: GitHub repository social-preview banner, 1280x640 pixels, 2:1 landscape PNG.
+Edit the supplied image into a MUCH SIMPLER, quieter design. Keep the warm ivory / dark navy / deep teal palette and scholarly editorial spirit.
+
+Rebuild the composition with generous open space. The ONLY text in the entire image must be the repository title on two lines:
+"Cryptography"
+"Research Skills"
+Set this title on the left, vertically centered, in a refined dark navy serif with clean readable letterforms. Make the title noticeably smaller than in the source, about 64px at the target size, giving it room to breathe. Use 90px outer margins and spacious line height. No subtitle, footer, username, labels, or other text.
+
+On the right, use ONE small elegant abstract protocol-graph symbol: three dark navy outlined circular nodes arranged in a triangle and joined by three gently bowed deep teal lines. A crisp, balanced, understated mark, about 210px wide. No surrounding page, no document stack, no grid, no writing lines, no additional illustration. The symbol should complement the title without overpowering it.
+
+Flat solid warm ivory background, crisp graphic edges, no gradients, textures, shadows, glow, watermarks, or enclosing border. Plenty of empty space on all sides. This should feel like a minimal academic book cover. Preserve exact spelling of the two title lines.

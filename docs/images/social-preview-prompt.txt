@@ -1,0 +1,17 @@
+Generation mode: built-in image_gen (2026-11-02).
+Delivery: social-preview.png, resized proportionally to 1280 x 640 with macOS sips.
+
+Use case: ads-marketing
+Asset type: finished GitHub repository social preview PNG banner, exactly 1280 by 640 pixels, landscape 2:1.
+Primary request: Design a distinctive, sophisticated social preview for the open-source repository "Cryptography Research Skills". This is a collection of skills for AI-assisted cryptography research, writing, and implementation, with human mathematical judgment central. Deliver the complete final graphic, not a photographed mockup.
+
+Art direction: a modern mathematical research notebook meets meticulous editorial book-cover design. Warm ivory background, almost-black midnight navy ink, restrained deep teal accents. Flat crisp graphic design with exceptionally polished typography; no photographic texture. Generous negative space and strong thumbnail legibility. Feel scholarly, calm, contemporary, and precise.
+Composition: 64-pixel safe margins. Left roughly two-thirds contains the title in two lines, very large beautiful editorial serif with clean shapes and confident weight. The first line is "Cryptography", second line "Research Skills". Below in smaller clean sans serif set "AI-assisted cryptography research". Near the bottom left set "Research · Writing · Implementation". Small quiet monospace footer beneath that says "ziyang-theory". Keep all words correctly spelled and generous breathing space. Only title should be oversized.
+Right roughly one-third contains an elegant original abstract illustration: a few offset thin manuscript-sheet outlines in navy, with one simple branching graph of round nodes and teal connecting curves running over the sheets; orderly geometric relationships evoke proofs and cryptographic protocols. Confine the illustration to its own area, no overlap with title. A subtle tiny square grid behind the illustration may suggest a research notebook but remain barely visible. The motif should feel custom, intentional, visually striking, with simple shapes at varying scale and no fake formulas.
+Text (verbatim, no other text):
+"Cryptography"
+"Research Skills"
+"AI-assisted cryptography research"
+"Research · Writing · Implementation"
+"ziyang-theory"
+Constraints: opaque ivory background; wide 2:1 1280x640 canvas. Exceptionally readable title. Crisp edges. No external logos, badges, watermarks, lock or shield icons, cryptocurrency coins, brain or robot imagery, glowing effects, gradients, shadows, 3D, invented equations, or claims of verified proofs. No border enclosing the whole image.
