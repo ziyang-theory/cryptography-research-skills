@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "title": "Cryptography Research Skills: reproducible review cases",
-  "scope": "Five positive and three negative representative behavioral cases; not complete coverage of the twelve-skill plugin.",
+  "scope": "Five positive and three negative representative behavioral cases; not complete coverage of the plugin.",
   "provenance": "All fixtures are synthetic and were created for this submission. Numerical records are invented inputs, not experimental results. This file defines expected outcomes only; observed executions are recorded in separate run reports.",
   "grading": "All required rubric items must pass. Equivalent correct wording is acceptable unless exact preservation is specified. Observe skill loading only through available visible tool traces. Filesystem checks do not grade response behavior.",
   "cases": [

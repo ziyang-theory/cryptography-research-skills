@@ -4,7 +4,7 @@ See the [README](../README.md#installation) for the basic Codex and Claude Code 
 
 ## Claude Code plugin
 
-Install all twelve skills without running the Python installer:
+Install the full collection without running the Python installer:
 
 ```sh
 claude plugin marketplace add ziyang-theory/cryptography-research-skills
@@ -41,7 +41,7 @@ See the official [Codex skill documentation](https://learn.chatgpt.com/docs/buil
 
 To use the same Research collection in both tools, run both installation commands in the [README](../README.md#installation). Each tool's links point to the same source folders. Installing for Claude Code leaves the Codex links intact.
 
-For either agent, select `research`, `writing`, `implementation`, all twelve skills, or one individual skill. The default collection is Research. These examples use Claude Code; replace `claude` with `codex` for Codex:
+For either agent, select `research`, `writing`, `implementation`, `all`, or one individual skill. The default collection is Research. These examples use Claude Code; replace `claude` with `codex` for Codex:
 
 ```sh
 python3 scripts/install.py --agent claude --collection writing

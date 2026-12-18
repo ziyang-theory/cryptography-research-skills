@@ -1,8 +1,8 @@
 # Cryptography Research Skills
 
-Twelve focused workflows for cryptography research by Ziyang Jin.
+Workflows for cryptography research by Ziyang Jin.
 
-Choose a skill for the requested deliverable. The source collection has four research skills, five writing skills, and three implementation skills; the plugin bundles all twelve. Instructions and references are loaded as needed; no account, credential, MCP server, or external service is bundled.
+Choose a skill for the requested deliverable. The source collection has four research skills, six writing skills, and three implementation skills. Instructions and references are loaded as needed; no account, credential, MCP server, or external service is bundled.
 
 ## Included workflows
 
@@ -17,13 +17,14 @@ Formulate thoughts clearly by making questions, definitions, assumptions, eviden
 
 ### Writing
 
-Communicate supported claims and prepare clear, consistent manuscripts.
+Communicate supported claims in manuscripts and academic talks.
 
 - `cryptography-writing`: draft or minimally edit technical prose.
 - `crypto-prior-work-comparison`: compare results using compatible claims and costs.
 - `crypto-implementation-evaluation-writing`: write claims supported by experimental evidence.
 - `crypto-manuscript-qa`: check manuscript sources, builds, and references.
 - `crypto-ai-acknowledgements`: describe AI assistance and human checking.
+- Use `academic-presentations` to plan, build, or review a research talk, including Beamer and PowerPoint slides.
 
 ### Implementation
 

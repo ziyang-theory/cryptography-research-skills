@@ -27,6 +27,7 @@ class BuildPluginTests(unittest.TestCase):
         for name in ('collections.json', 'LICENSE', 'CITATION.cff'):
             shutil.copyfile(ROOT / name, self.root / name)
         self.catalog = json.loads((self.root / 'collections.json').read_text(encoding='utf-8'))
+        self.skill_count = sum(len(names) for names in self.catalog.values())
         self.skill = self.root / 'research' / self.catalog['research'][0]
         submission = self.root / 'submission'
         (submission / 'assets').mkdir(parents=True)
@@ -64,7 +65,7 @@ class BuildPluginTests(unittest.TestCase):
             'writing': {
                 'cryptography-writing', 'crypto-prior-work-comparison',
                 'crypto-implementation-evaluation-writing', 'crypto-manuscript-qa',
-                'crypto-ai-acknowledgements',
+                'crypto-ai-acknowledgements', 'academic-presentations',
             },
             'implementation': {
                 'crypto-protocol-implementation', 'crypto-benchmarking',
@@ -190,7 +191,7 @@ class BuildPluginTests(unittest.TestCase):
                 self.assertFalse((self.root / 'dist').exists())
         source.write_text(original + '\n[Source](https://example.org/paper.pdf#page=2)\n',
                           encoding='utf-8')
-        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], 12)
+        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], self.skill_count)
 
     def test_frontmatter_requires_mapping_and_nonempty_string_fields(self):
         name = self.skill.name
@@ -274,7 +275,7 @@ class BuildPluginTests(unittest.TestCase):
     def test_ui_metadata_is_optional_and_unknown_fields_are_preserved(self):
         ui = self.skill / 'agents' / 'openai.yaml'
         ui.unlink(missing_ok=True)
-        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], 12)
+        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], self.skill_count)
         ui.parent.mkdir(exist_ok=True)
         for source in ('{}\n', 'custom_metadata: {enabled: true}\n',
                        'interface:\n  display_name: "Fixture"\n'
@@ -351,7 +352,7 @@ class BuildPluginTests(unittest.TestCase):
                     self.assertFalse((self.root / 'dist').exists())
             interface[field] = './assets/logo.png'
         self.write_manifest()
-        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], 12)
+        self.assertEqual(BUILDER.build(self.root, check=True)['skills'], self.skill_count)
 
     def test_modified_existing_stage_is_preserved(self):
         BUILDER.build(self.root)
@@ -421,7 +422,7 @@ class BuildPluginTests(unittest.TestCase):
             with self.assertRaises(PermissionError):
                 BUILDER.build(self.root, output)
         self.assertEqual(list(output.iterdir()), [])
-        self.assertEqual(BUILDER.build(self.root, output)['skills'], 12)
+        self.assertEqual(BUILDER.build(self.root, output)['skills'], self.skill_count)
 
     def test_failed_recovery_retains_previous_stage_backup(self):
         output = self.root / 'recovery-failure'

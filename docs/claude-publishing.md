@@ -1,6 +1,6 @@
 # Publishing for Claude
 
-This repository is both a Claude Code plugin and a one-plugin marketplace. The plugin uses the twelve existing skills in `research/`, `writing/`, and `implementation/`; there is no second copy to maintain.
+This repository is both a Claude Code plugin and a one-plugin marketplace. The plugin uses the skills in `research/`, `writing/`, and `implementation/`; there is no second copy to maintain.
 
 ## Release metadata
 

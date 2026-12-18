@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "crypto-research-skills",
   "version": "0.2.0",
-  "description": "Twelve focused workflows for cryptography research, proof review, manuscript writing, protocol implementation, benchmarking, and reproducible artifacts.",
+  "description": "Workflows for cryptography research, proof review, manuscripts, academic talks, protocol implementation, benchmarking, and reproducible artifacts.",
   "author": {
     "name": "Ziyang Jin",
     "email": "ziyang@cs.toronto.edu",
@@ -17,10 +17,10 @@
       "interface": {
         "displayName": "Cryptography Research Skills",
         "shortDescription": "Research workflows for crypto",
-        "longDescription": "Twelve focused skills for researchers working on cryptographic constructions and papers, especially secure multiparty computation and zero-knowledge proofs.\n\nFormulate research questions, trace literature claims to primary sources, draft and minimally edit technical prose, and examine security arguments under their stated definitions and assumptions. For implementation work, use separate workflows for protocol correspondence, benchmark accounting, evaluation writing, and reproducible artifacts.\n\nThe skills emphasize precise models, evidence provenance, conservative claims, and keeping the requested scope small. Proof audits distinguish confirmed errors, proof gaps, unstated assumptions, and unverified dependencies. They are read-only unless edits or proof completion are requested.\n\nThis package provides workflow instructions and references. It does not certify security, replace expert review, or supply a proof assistant. The host agent's available tools determine which searches, file edits, builds, and experiments can actually run.",
+        "longDescription": "Skills for researchers working on cryptographic constructions and papers, especially secure multiparty computation and zero-knowledge proofs.\n\nFormulate research questions, trace literature claims to primary sources, draft and minimally edit technical prose, prepare academic talks, and examine security arguments under their stated definitions and assumptions. For implementation work, use separate workflows for protocol correspondence, benchmark accounting, evaluation writing, and reproducible artifacts.\n\nThe skills emphasize precise models, evidence provenance, conservative claims, and keeping the requested scope small. Proof audits distinguish confirmed errors, proof gaps, unstated assumptions, and unverified dependencies. They are read-only unless edits or proof completion are requested.\n\nThis package provides workflow instructions and references. It does not certify security, replace expert review, or supply a proof assistant. The host agent's available tools determine which searches, file edits, builds, and experiments can actually run.",
         "developerName": "Ziyang Jin",
         "category": "Education & Research",
-        "capabilities": ["Research framing and literature evidence", "Cryptographic proof review", "Technical writing and manuscript checks", "Protocol implementation and benchmark accounting", "Reproducible research artifacts"],
+        "capabilities": ["Research framing and literature evidence", "Cryptographic proof review", "Technical writing, manuscript checks, and academic talks", "Protocol implementation and benchmark accounting", "Reproducible research artifacts"],
         "websiteURL": "https://github.com/ziyang-theory/cryptography-research-skills",
         "supportURL": "https://github.com/ziyang-theory/cryptography-research-skills/blob/main/submission/PLUGIN_README.md#source-support-and-license",
         "privacyPolicyURL": "https://github.com/ziyang-theory/cryptography-research-skills/blob/main/submission/PLUGIN_README.md#scope-and-tools",

@@ -10,7 +10,7 @@ docs/skills.md                    Skill catalog and selection guide
 docs/installation.md              Agent compatibility and installation options
 docs/maintenance.md               Repository layout and validation
 research/                         Four skills for clarifying ideas and reasoning
-writing/                          Five manuscript and exposition skills
+writing/                          Six manuscript and presentation skills
 implementation/                   Three protocol, benchmark, and artifact skills
 collections.json                  Collection membership
 scripts/install.py                Selective installation for Codex or Claude Code

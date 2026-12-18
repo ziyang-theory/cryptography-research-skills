@@ -17,7 +17,7 @@ Use this group to formulate thoughts in a clean way: state the question, disting
 
 ## Writing
 
-Use this group to express ideas and supported results clearly and prepare the manuscript. It includes evaluation prose even when the underlying measurements come from implementation work.
+Use this group to prepare manuscripts and talks that communicate supported results. It includes evaluation prose even when the underlying measurements come from implementation work.
 
 | Result needed | Skill |
 | --- | --- |
@@ -26,6 +26,7 @@ Use this group to express ideas and supported results clearly and prepare the ma
 | An evaluation section supported by experimental evidence | [crypto-implementation-evaluation-writing](../writing/crypto-implementation-evaluation-writing/SKILL.md) |
 | Consistent sources, notation, references, and rendered PDFs | [crypto-manuscript-qa](../writing/crypto-manuscript-qa/SKILL.md) |
 | An accurate account of AI contributions and human checking | [crypto-ai-acknowledgements](../writing/crypto-ai-acknowledgements/SKILL.md) |
+| A talk outline, an academic slide deck in Beamer or PowerPoint, or feedback on a talk | [academic-presentations](../writing/academic-presentations/SKILL.md) |
 
 ## Implementation
 
@@ -45,6 +46,6 @@ All skills follow the same principle: identify the claim, determine what evidenc
 
 ## Installation and references
 
-Select `research` (four skills), `writing` (five), `implementation` (three), or `all` (twelve). Individual skill names are unchanged. Research framing does not require a manuscript, and correlation accounting includes symbolic costs without measurements.
+Select `research` (four skills), `writing` (six), `implementation` (three), or `all` (thirteen). Individual skill names are unchanged. Research framing does not require a manuscript, and correlation accounting includes symbolic costs without measurements.
 
 Each skill is self-contained. Its entrypoint supplies the core workflow and links to detail needed only for particular tasks. Companion skills are optional; reference links do not require reading the whole library. Literature examples retain their source and verification qualifications and are mainly MPC-focused, rather than comprehensive coverage of cryptography.

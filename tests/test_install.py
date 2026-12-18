@@ -216,10 +216,11 @@ class InstallTests(unittest.TestCase):
                             'keep this directory',
                         )
 
-    def test_existing_old_source_links_are_retargeted_for_all_skills(self):
+    def test_all_retargets_legacy_links_and_installs_new_skills(self):
         destination = self.destination('codex')
         destination.mkdir(parents=True)
-        for index, name in enumerate(self.sources):
+        legacy_names = sorted(set.union(*LEGACY_SELECTIONS.values()))
+        for index, name in enumerate(legacy_names):
             old = self.old_source(name)
             # Both absolute and relative links installed before the move are supported.
             value = old if index % 2 else os.path.relpath(old, destination)

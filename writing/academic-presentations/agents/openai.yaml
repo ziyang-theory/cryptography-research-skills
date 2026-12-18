@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Presentations"
+  short_description: "Design research talks and build Beamer or PowerPoint slides"
+  default_prompt: "Use $academic-presentations to turn my paper into a 15-minute Beamer talk for a mixed computer science audience."

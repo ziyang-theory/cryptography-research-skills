@@ -1,0 +1,99 @@
+% Three content frames for a short talk. See references/beamer.md for the handout build.
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage{tikz}
+
+\definecolor{ink}{HTML}{15344B}
+\definecolor{route}{HTML}{006760}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamerfont{frametitle}{series=\bfseries,size=\LARGE}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\title{When does the fewest-hop route cost the least?}
+
+% Edge weights are costs in this constructed example. Width and text identify
+% the selected route even on a monochrome projector.
+\tikzset{
+  ordinary/.style={draw=ink,line width=0.9pt},
+  selected/.style={draw=route,line width=2.8pt},
+  stop/.style={circle,draw=ink,line width=0.9pt,fill=white,
+               minimum size=8mm,inner sep=0pt,font=\bfseries},
+  fare/.style={text=ink,fill=white,inner sep=2pt,font=\large}
+}
+% Arguments: style for direct edge, style for detour, cost labels for each route.
+\newcommand{\routemap}[4]{%
+  \begin{tikzpicture}
+    \path[use as bounding box] (-0.55,-0.75) rectangle (4.85,2.50);
+    \coordinate (start) at (0,0);
+    \coordinate (middle) at (2.15,1.8);
+    \coordinate (end) at (4.30,0);
+    \draw[#1] (start) -- node[fare,below=3pt] {#3} (end);
+    \draw[#2] (start) -- node[fare,above left] {#4} (middle)
+                       -- node[fare,above right] {#4} (end);
+    \node[stop] at (start) {S};
+    \node[stop] at (middle) {M};
+    \node[stop] at (end) {T};
+  \end{tikzpicture}%
+}
+
+\newcommand{\routeview}[3]{%
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.47\textwidth}
+      \centering #1
+    \end{column}
+    \begin{column}{.50\textwidth}
+      {\Large\bfseries #2\par}
+      \medskip
+      #3
+    \end{column}
+  \end{columns}%
+}
+
+\begin{document}
+
+\begin{frame}{Which route uses the fewest links?}
+  \routeview{\routemap{ordinary}{ordinary}{}{}}{From S to T}{
+    The direct route uses one link. Going through M takes two.
+  }
+  \note{Trace both routes on the drawing. Ask what information is missing
+    if the traveler wants the cheapest trip.}
+\end{frame}
+
+\begin{frame}{The extra hop can save money}
+  Each edge label gives the fare for that link, in dollars.
+  \medskip
+  \begin{overprint}
+    \onslide<1|handout:0>
+    \routeview{\routemap{selected}{ordinary}{5}{1}}{Fewest links}{
+      The direct route costs \$5.\\[0.7em]
+      What would the trip through M cost?
+    }
+    \onslide<2|handout:1>
+    \routeview{\routemap{ordinary}{selected}{5}{1}}{Lowest fare}{
+      Via M, the fare is \(\$1+\$1=\$2\).\\[0.7em]
+      The direct route costs \$5.
+    }
+  \end{overprint}
+  \note<1>{Give listeners a moment to add the two fares before advancing.}
+  \note<2>{Ask why counting links and adding fares give different answers.}
+\end{frame}
+
+\begin{frame}{Equal link costs make hop count sufficient}
+  Breadth-first search visits reachable vertices in order of their minimum
+  hop count from the source.
+  \medskip
+
+  If every link costs the same amount \(c>0\), a route with \(h\) hops costs
+  \[
+    c \times h .
+  \]
+  A route with the fewest hops then has the lowest cost.
+
+  \vfill
+  {\small\href{https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/lecture-9-breadth-first-search/}
+    {Breadth-first search: MIT 6.006, Lecture 9 (spring 2020).}}
+  \note{Tie the formula back to the map. If every link costs one dollar,
+    the direct trip costs one dollar and the detour costs two.}
+\end{frame}
+
+\end{document}

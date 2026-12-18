@@ -10,7 +10,8 @@
     "crypto-prior-work-comparison",
     "crypto-implementation-evaluation-writing",
     "crypto-manuscript-qa",
-    "crypto-ai-acknowledgements"
+    "crypto-ai-acknowledgements",
+    "academic-presentations"
   ],
   "implementation": [
     "crypto-protocol-implementation",

@@ -2,7 +2,7 @@
 
 This directory supplies local, synthetic fixtures for exactly five positive and
 three negative cases in [`../review-cases.json`](../review-cases.json). It is a
-representative behavioral review set, not complete coverage of all twelve skills.
+representative behavioral review set, not complete coverage of the collection.
 This corpus defines expected outcomes. Its `execution_status: not_run` values are
 template defaults, not a summary of execution reports. See the separate
 [2026-09-21 behavioral report](../behavioral-review-20260921.md) for observed runs.
@@ -171,7 +171,7 @@ a launch error. Use a new output directory for each invocation to preserve prior
 evidence. Successful mechanical checks leave the behavioral grade `NOT ASSESSED`.
 
 The runner ignores saved user configuration. It disables only the discovered
-`~/.agents/skills/<name>/SKILL.md` paths for these twelve skills and their resolved
+`~/.agents/skills/<name>/SKILL.md` paths for catalogued skills and their resolved
 targets, for that invocation; it does not change saved skill settings. Other
 discovery locations and system/global instructions may still apply. Authentication
 comes from the existing Codex account.

@@ -31,10 +31,10 @@ Ziyang Jin
 The skills work with **Codex and Claude Code**. Choose among three collections:
 
 - **Research:** four skills to formulate thoughts clearly: turn an idea into a precise question, separate assumptions from claims, check reasoning and literature, and define the interfaces and costs that matter.
-- **Writing:** five skills to express established ideas and evidence in manuscript prose, prior-work comparisons, evaluation sections, and publication materials.
+- **Writing:** six skills for manuscript prose, prior-work comparisons, evaluation sections, publication materials, and academic talks.
 - **Implementation:** three skills for protocol code, reproducible benchmarks, and research artifacts.
 
-Claude Code users can install all twelve skills through the plugin manager below. For selective installation in either agent, you need Python 3 and a stable checkout; the installer creates directory symlinks to its skill folders.
+Claude Code users can install the full collection through the plugin manager below. For selective installation in either agent, you need Python 3 and a stable checkout; the installer creates directory symlinks to its skill folders.
 
 The [skill catalog](docs/skills.md) lists the skills in each collection. Start with the skill matching your requested result; specialist references and companion skills are loaded only when needed. The collections can be used independently and do not prescribe a sequence.
 
@@ -53,7 +53,7 @@ python3 scripts/install.py --agent codex --collection research
 
 ### Claude Code
 
-Install all twelve skills through Claude Code's plugin manager:
+Install the full collection through Claude Code's plugin manager:
 
 ```sh
 claude plugin marketplace add ziyang-theory/cryptography-research-skills
@@ -72,7 +72,7 @@ Alternatively, install only Research as standalone skills from your checkout:
 python3 scripts/install.py --agent claude --collection research
 ```
 
-For the Python installer, replace `research` with `writing` or `implementation` to install that collection, or with `all` to install all twelve skills. Omitting `--agent` defaults to Codex; omitting `--collection` defaults to Research. Run the installer for each agent if you want both tools to use the same checkout.
+For the Python installer, replace `research` with `writing` or `implementation` to install that collection, or with `all` to install all skills in the checkout. Omitting `--agent` defaults to Codex; omitting `--collection` defaults to Research. Run the installer for each agent if you want both tools to use the same checkout.
 
 Start a fresh agent session after installation. In Codex, mention `$crypto-proof-auditor`; for a standalone Claude Code installation, try:
 
@@ -104,7 +104,7 @@ The response follows the simulator description with labeled hybrids and explanat
 
 ## Further reading
 
-- [Skill catalog](docs/skills.md): all twelve skills and guidance on choosing one.
+- [Skill catalog](docs/skills.md): all skills and guidance on choosing one.
 - [Installation details](docs/installation.md): how Codex and Claude Code share the skills and additional installation options.
 - [Maintenance](docs/maintenance.md): repository layout, validation, and guidance for changes.
 - [OpenAI plugin submission](submission/README.md): build the skills-only plugin package and reproduce its review cases.
