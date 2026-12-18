@@ -56,6 +56,7 @@ Use the entrypoint alone for a straightforward grammar edit with fixed meaning. 
 | MPC, simulation, corruption, composition, or output guarantees | [Secure computation](references/secure-computation.md) |
 | Proof systems, extraction, commitments, or oracle models | [Proof systems and oracles](references/proof-systems-and-oracles.md) |
 | Construction interfaces, preprocessing, rounds, or costs | [Constructions and costs](references/constructions-and-costs.md) |
+| Condensing an experimental result into an abstract or contribution statement | [Concrete evidence](references/constructions-and-costs.md#concrete-evidence) |
 | Mixed edit authorization or multiple manuscript variants | [Conservative editing](references/conservative-editing.md) |
 
 The narrative guides link optional source examples; those corpora are not required reading. Load multiple references only when the claim actually crosses their topics.

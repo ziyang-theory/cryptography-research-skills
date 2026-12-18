@@ -14,6 +14,12 @@ Use the same computation and interface where possible. For Boolean circuits, ver
 
 For arithmetic/ZK workloads, compare the relation, arithmetization, field, public inputs, witness preparation, constraints/rows/domain, padding, lookup/custom-gate choices, batch size and output guarantee when relevant. Do not rank different workloads or soundness settings by a single unlabeled time. Distinguish native, recursive, aggregated and batch-verification configurations where they differ.
 
+## Batching and useful outputs
+
+Define what occupies a batch, how many slots carry real requests and how many useful answers are delivered. For private retrieval with cover traffic, sum the bytes in the stated directions and interval, including dummy traffic and traffic from unsuccessful requests. Divide by the number of real answers delivered in that interval for a service cost per useful answer. State the population, epoch length and privacy parameters that determine this traffic. For packed computation, distinguish occupied slots from capacity and time the batch through the return of its answers.
+
+If `T(b)` is elapsed time for a batch containing `b` items, then `T(b)/b` is amortized batch elapsed time per item. State whether `b` counts slots, real requests or delivered answers. The slope `(T(b₂) − T(b₁))/(b₂ − b₁)` estimates the incremental cost per added item over that interval under comparable conditions. An individual request's latency depends on when it arrives and when its answer is ready. For a batch verifier, specify whether each item is an independent proof or a statement already aggregated into one proof.
+
 ## Correlation and provider estimates
 
 Define the algebraic output and who holds each component before converting counts. Scalar OLE, VOLE vectors, authenticated products, triples, and programmed/shared-input correlations need not be interchangeable. Matching output counts or field widths does not establish the required interface, setup distribution, or programming ability.

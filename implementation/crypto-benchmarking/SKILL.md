@@ -26,9 +26,9 @@ Adjudicate concrete discrepancies, preserve raw records, correct derived results
 
 ## References by task
 
-- [Experiments and timing](references/experiments-and-timing.md): collecting measurements, comparing optimizations, repetition and resource accounting.
+- [Experiments and timing](references/experiments-and-timing.md) covers timers, repetitions, privacy and utility targets, and failures during an execution.
 - [Optimization experiments](references/optimization-experiments.md): causal attribution, services, accelerators and distributed scaling.
-- [Costs and interfaces](references/costs-and-interfaces.md): communication, rounds, workload alignment and correlation-supply estimates.
+- [Costs and interfaces](references/costs-and-interfaces.md) covers communication, rounds, workload alignment, batch costs and correlation-supply estimates.
 - [Evidence and tables](references/evidence-and-tables.md): reanalysis, provenance and manuscript-value reconciliation.
 
 Load the applicable reference sections. For a calculation, return the formula, units, assumptions and result. For an experiment or project-data review, also report configuration/provenance, commands and evidence locations, correctness coverage, statistics and material limitations as relevant.

@@ -94,4 +94,6 @@ Keep circuit size, circuit depth, non-free gate count, primitive calls, proof si
 
 ## Concrete evidence
 
+When moving an empirical result into an abstract or contribution statement, keep the condition that makes the comparison true. For example, quote per-query proving time at the measured retrieval quality, or online communication after the client has received a database hint. Pair numbers from the same variant and operating point when the sentence claims both at once.
+
 Classify each number as measured, independently rerun, inherited, analytically derived, estimated, extrapolated, or projected. Distinguish a component benchmark from end-to-end performance. State excluded costs, parameter choices, hardware, network, concurrency, and whether the value is per party, per pair, or wall-clock time.

@@ -1,6 +1,6 @@
 # Evidence sources and selective reading
 
-Read this reference when selecting paper examples or interpreting the skill's literature provenance. Ordinary drafting can use the method without loading either source collection. The method also applies to proof systems; the retained paper collections are historical MPC-focused examples and do not establish zero-knowledge literature coverage. Paper examples illustrate ways to organize evidence; they are not required citations in a new manuscript.
+Use the historical MPC collections below for examples of implementation and evaluation writing. For examples from secure aggregation, differential privacy, proof systems and private retrieval, see [Privacy-enhancing technology evaluations](pets-evaluations.md). Select a paper when its comparison helps answer the question in the manuscript.
 
 ## Source status
 

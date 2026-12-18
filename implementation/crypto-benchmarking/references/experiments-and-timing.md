@@ -30,6 +30,12 @@ Fresh-process repetitions repeat process-local initialization. Discarding warmup
 
 Check correctness outside the performance interval when that matches the contract, retaining the result and its scope. Keep checks required by the actual protocol inside the measured execution. A trusted full-output audit may be useful for testing but must not supply information unavailable to the real parties.
 
+## Privacy, utility and completion
+
+When the system trades output quality for privacy or cost, define the useful output, the quality metric and the reference answer. Measure quality and cost for the same configuration on a stated workload. For differentially private learning, record the protected unit, adjacency, privacy parameters, accountant and number of training steps when they determine the guarantee. Identify private data used in tuning or model selection and whether the reported budget covers that use. Separate variation over data or mechanism randomness from repeated timings on a fixed input.
+
+When client dropout affects completion, vary the point of dropout as well as the fraction. Leaving after distributing shares may trigger different recovery work from leaving before setup. Record attempted rounds, completed aggregates and contributions included. If reporting cost per completed aggregate, include work on failed attempts in the numerator when the claim concerns the cost of running the service. Conditional latency for successful rounds answers a different question.
+
 ## Resource and portability reporting
 
 Separate analytical allocation sizes, allocator-observed memory, and measured peak RSS, with decimal/binary units. Failed OS instrumentation produces unavailable data, not a measured bound. Assess architecture instructions, dependency versions and memory feasibility before attempting a large rerun. Smaller parameters or a software fallback can validate portability without reproducing published throughput or security settings.

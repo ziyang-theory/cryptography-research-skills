@@ -32,6 +32,10 @@ Separate two comparison questions:
 
 CPU-frequency rescaling is a model, not proof of hardware equivalence. Preserve source conditions for quoted and estimated baselines.
 
+Choose a baseline that answers the question. A plaintext implementation gives a reference for end-to-end overhead at a matched task and quality target. Attribute the difference to a specific mechanism only if the comparison isolates its effect. To measure a check's incremental cost, compare runs with and without the check under otherwise matched conditions. Name the guarantee the unchecked version loses. To claim an improvement over another secure protocol, use a baseline that provides the relevant guarantee. If the ranking reverses between a datacenter link and a restricted client link, report the winner in each tested setting. Reserve an exact crossover point for a measurement or an explicit model.
+
+When output quality varies across settings, compare cost at a common quality target, or show the observed cost–quality pairs. Name the ground truth, the evaluation population and any privacy parameters that change across points. For example, a proof can verify the execution of approximate search. Recall measures how often that search retrieved a true neighbor. If one system misses the target throughout the tested range, report its best observed quality and leave the speedup at the target undefined.
+
 ## Explain mechanisms with evidence
 
 Connect an optimization to the operation it changes and then to the affected metric. A controlled ablation can isolate its effect; a profile can identify a dominant component but may leave competing explanations. Use “is consistent with” for a supported but non-isolated mechanism and “we hypothesize” for an untested explanation; name the missing test when material.
